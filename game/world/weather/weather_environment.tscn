@@ -1,0 +1,35 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Shader" path="res://game/world/weather/shaders/petalwake_sky.gdshader" id="1_sky"]
+[ext_resource type="Texture2D" path="res://assets/weather/petalwake_clouds.png" id="2_clouds"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_petalwake"]
+shader = ExtResource("1_sky")
+shader_parameter/cloud_map = ExtResource("2_clouds")
+
+[sub_resource type="Sky" id="Sky_petalwake"]
+radiance_size = 2
+sky_material = SubResource("ShaderMaterial_petalwake")
+
+[sub_resource type="Environment" id="Environment_petalwake"]
+background_mode = 2
+sky = SubResource("Sky_petalwake")
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.55, 0.55, 1)
+ambient_light_sky_contribution = 0.3
+tonemap_mode = 3
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_weather"]
+
+[node name="Environment" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_petalwake")
+camera_attributes = SubResource("CameraAttributesPractical_weather")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.788008, 0, 0.615665, 0.344273, 0.829038, 0.440652, -0.5104065, 0.5591929, -0.6532905, 0, 0, 0)
+shadow_enabled = true
+shadow_blur = 2.0
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 256.0

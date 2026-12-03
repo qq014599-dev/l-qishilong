@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/actors/dragon/dragon_body.tscn" id="1_body"]
+[ext_resource type="PackedScene" uid="uid://bqels1t5wqqd2" path="res://assets/Irval_Dragon_Textured.glb" id="2_model"]
+
+[node name="Dragon" instance=ExtResource("1_body")]
+
+[node name="Irval_Dragon_Textured" parent="VisualRoot" index="0" instance=ExtResource("2_model")]

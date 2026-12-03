@@ -1,0 +1,71 @@
+[gd_scene load_steps=2 format=3 uid="uid://d2jihfohphuue"]
+
+[ext_resource type="Script" path="res://demo/src/UI.gd" id="1_why5e"]
+
+[node name="UI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_why5e")
+
+[node name="Label" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+mouse_filter = 2
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 275.0
+offset_bottom = 340.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.662745)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "帧率：100
+位置：(100, 100, 100)
+移动速度：10
+
+角色
+移动：WASD、E、Q、空格键、鼠标
+调整移动速度：滚轮、加减键、Shift
+相机视角：V
+重力切换：G
+碰撞切换：C
+
+窗口
+退出：F8
+界面显示切换：F9
+渲染模式：F10
+全屏切换：F11
+鼠标捕获切换：Esc
+"
+
+[node name="Panel" type="Panel" parent="Label"]
+modulate = Color(1, 1, 1, 0.392157)
+show_behind_parent = true
+layout_mode = 0
+mouse_filter = 2
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 248.0
+offset_bottom = 444.0
+
+[node name="HSeparator" type="HSeparator" parent="Label/Panel"]
+top_level = true
+layout_mode = 0
+mouse_filter = 2
+offset_left = 6.0
+offset_top = 129.0
+offset_right = 246.0
+offset_bottom = 138.0
+
+[node name="HSeparator2" type="HSeparator" parent="Label/Panel"]
+top_level = true
+layout_mode = 0
+mouse_filter = 2
+offset_left = 6.0
+offset_top = 310.0
+offset_right = 246.0
+offset_bottom = 319.0

@@ -1,0 +1,159 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/actors/dragon/dragon_controller.gd" id="9_jkl3n"]
+[ext_resource type="Script" path="res://game/actors/dragon/dragon_mount_component.gd" id="10_877j2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8f3ef"]
+resource_local_to_scene = true
+radius = 1.6
+height = 4.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nk7oj"]
+resource_local_to_scene = true
+size = Vector3(10, 6, 16)
+
+[node name="Dragon" type="CharacterBody3D"]
+script = ExtResource("9_jkl3n")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+shape = SubResource("CapsuleShape3D_8f3ef")
+
+[node name="MountInteractionArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MountInteractionArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_nk7oj")
+
+[node name="MountPoints" type="Node3D" parent="."]
+
+[node name="MountStartLeft" type="Marker3D" parent="MountPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -0.2, 0)
+
+[node name="MountStartRight" type="Marker3D" parent="MountPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -0.2, 0)
+
+[node name="DismountPointLeft" type="Marker3D" parent="MountPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, -0.2, 0)
+
+[node name="RiderCameraRig" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
+
+[node name="DragonMountComponent" type="Node" parent="."]
+script = ExtResource("10_877j2")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+transform = Transform3D(-0.01, 0, -8.7422775e-10, 0, 0.01, 0, 8.7422775e-10, 0, -0.01, 0, 0, 0)
+
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+spring_length = 11.5
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+fov = 68.0
+far = 16384.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="StatusPanel" type="PanelContainer" parent="HUD"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 520.0
+offset_bottom = 126.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/StatusPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HUD/StatusPanel/Margin"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/StatusPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "巨龙"
+
+[node name="StatusLabel" type="Label" parent="HUD/StatusPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "正在加载巨龙……"
+
+[node name="HintLabel" type="Label" parent="HUD/StatusPanel/Margin/VBox"]
+layout_mode = 2
+text = "空格：飞行   右键：岩浆   Ctrl+F1：Debug   H：帮助"
+
+[node name="ViewButton" type="Button" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -224.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 66.0
+grow_horizontal = 0
+text = "第一人称视角  [B]"
+
+[node name="ActionLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -72.0
+offset_right = 360.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 22
+text = "动作"
+horizontal_alignment = 1
+
+[node name="GuidePanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -300.0
+offset_right = 360.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/GuidePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="HUD/GuidePanel/Margin"]
+layout_mode = 2
+
+[node name="GuideTitle" type="Label" parent="HUD/GuidePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "动作操作指南"
+
+[node name="GuideText" type="RichTextLabel" parent="HUD/GuidePanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(650, 490)
+layout_mode = 2
+bbcode_enabled = true

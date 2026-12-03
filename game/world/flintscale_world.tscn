@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/main.tscn" id="1_world"]
+[ext_resource type="PackedScene" path="res://assets/dragons/flintscale.glb" id="2_dragon"]
+
+[node name="FlintscaleWorld" instance=ExtResource("1_world")]
+alternate_dragon_model = ExtResource("2_dragon")
+alternate_dragon_name = "玄鳞龙"

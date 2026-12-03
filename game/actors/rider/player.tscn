@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/actors/rider/third_person_player.gd" id="1_controller"]
+[ext_resource type="PackedScene" path="res://assets/characters/player/juese_Godot_final_fixed.fbx" id="2_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+radius = 0.36
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_controller")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("CapsuleShape_player")
+
+[node name="MountedVisualPivot" type="Node3D" parent="."]
+position = Vector3(0, 0.9, 0)
+
+[node name="ModelRoot" type="Node3D" parent="MountedVisualPivot"]
+position = Vector3(0, -0.9, 0)
+scale = Vector3(0.014, 0.014, 0.014)
+
+[node name="CharacterModel" parent="MountedVisualPivot/ModelRoot" instance=ExtResource("2_model")]
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+
+[node name="CameraRig" type="Node3D" parent="."]
+position = Vector3(0, 1.6, 0)
+
+[node name="CameraPivot" type="Node3D" parent="CameraRig"]
+rotation = Vector3(-0.174533, 0, 0)
+
+[node name="CameraShoulder" type="Node3D" parent="CameraRig/CameraPivot"]
+position = Vector3(0.3, 0, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig/CameraPivot/CameraShoulder"]
+spring_length = 4.5
+margin = 0.15
+collision_mask = 1
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/CameraPivot/CameraShoulder/SpringArm3D"]
+current = true
+fov = 65.0
+near = 0.08
+far = 16384.0

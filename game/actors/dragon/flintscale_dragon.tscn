@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/actors/dragon/dragon_body.tscn" id="1_body"]
+[ext_resource type="PackedScene" path="res://assets/dragons/flintscale.glb" id="2_model"]
+
+[node name="FlintscaleDragon" instance=ExtResource("1_body")]
+metadata/default_dragon_size = 4.0
+metadata/default_breath_aim_yaw = 145.0
+metadata/default_low_breath_drop = 4.4
+metadata/workshop_name = "玄鳞龙"
+metadata/workshop_profile = "user://flintscale_shape.cfg"
+metadata/workshop_model = ExtResource("2_model")
+
+[node name="DragonMountComponent" parent="." index="4"]
+rider_seat_rest_offset = Vector3(0, 45, -42)
+rider_offset_x = 0.0
+rider_offset_y = 0.0
+rider_offset_z = 0.0
+rider_rotation_z_degrees = 0.0
+
+[node name="Flintscale" parent="VisualRoot" index="0" instance=ExtResource("2_model")]

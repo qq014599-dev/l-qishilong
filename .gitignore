@@ -1,0 +1,15 @@
+# Godot 引擎缓存与导入产物
+.godot/
+*.godot.import
+
+# 构建中间产物
+artifacts/
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 临时文件
+*.tmp
+*.log
