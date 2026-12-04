@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/labs/playable_ford/playable_ford.gd" id="1"]
+
+[node name="WyvernFord" type="Node3D"]
+script = ExtResource("1")
